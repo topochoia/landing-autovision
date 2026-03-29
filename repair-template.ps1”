@@ -1,0 +1,576 @@
+# repair-template.ps1
+$ErrorActionPreference = "Stop"
+
+# UTF-8 SIN BOM (clave para que Astro/Vite no rompan package.json)
+$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+
+function Write-File($Path, $Content) {
+  $Dir = Split-Path $Path
+  if ($Dir -and !(Test-Path $Dir)) { New-Item -ItemType Directory -Path $Dir | Out-Null }
+  [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+}
+
+# Backup de carpetas actuales (por si había cosas)
+$stamp = Get-Date -Format "yyyyMMdd_HHmmss"
+if (Test-Path "src")    { Rename-Item "src" "src_backup_$stamp" }
+if (Test-Path "public") { Rename-Item "public" "public_backup_$stamp" }
+
+# --- Raíz ---
+Write-File "package.json" @'
+{
+  "name": "webbuilder-astro-template",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.16.8"
+  },
+  "devDependencies": {
+    "@astrojs/mdx": "^4.3.13",
+    "typescript": "^5.5.0"
+  }
+}
+'@
+
+Write-File "astro.config.mjs" @'
+import { defineConfig } from "astro/config";
+import mdx from "@astrojs/mdx";
+
+export default defineConfig({
+  integrations: [mdx()]
+});
+'@
+
+Write-File "tsconfig.json" @'
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": { "types": ["astro/client"] }
+}
+'@
+
+# --- Public ---
+Write-File "public/robots.txt" @'
+User-agent: *
+Allow: /
+
+# Sitemap (cuando tengas dominio):
+# Sitemap: https://tudominio.com/sitemap.xml
+'@
+
+Write-File "public/favicon.svg" @'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Favicon">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0b0f19"/>
+  <path d="M32 10 54 32 32 54 10 32 32 10Z" fill="url(#g)"/>
+</svg>
+'@
+
+# --- Styles ---
+Write-File "src/styles/tokens.css" @'
+:root{
+  --container:1120px; --gutter:24px;
+  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:18px;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-7:32px; --s-8:40px; --s-9:48px; --s-10:64px; --s-11:80px; --s-12:96px;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  --text-sm:.875rem; --text-lg:1.125rem; --text-xl:1.25rem; --text-3xl:1.875rem; --text-5xl:3rem;
+  --lh-tight:1.15; --lh-normal:1.5;
+
+  --bg:#0b0f19;
+  --border:rgba(255,255,255,.10);
+  --text:rgba(255,255,255,.92);
+  --muted:rgba(255,255,255,.70);
+  --subtle:rgba(255,255,255,.55);
+
+  --brand:#5eead4; --brand-2:#60a5fa;
+  --focus:0 0 0 3px rgba(94,234,212,.35);
+  --btn-bg:rgba(255,255,255,.10);
+  --btn-bg-hover:rgba(255,255,255,.14);
+}
+'@
+
+Write-File "src/styles/components.css" @'
+.container{ width:min(var(--container),calc(100% - (var(--gutter)*2))); margin-inline:auto; }
+.grid{ display:grid; gap:var(--s-6); }
+.grid-2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+.grid-3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width:860px){ .grid-2,.grid-3{ grid-template-columns:1fr; } }
+
+.badge{ display:inline-flex; gap:var(--s-2); padding:var(--s-2) var(--s-3); border-radius:999px; border:1px solid var(--border); background:rgba(255,255,255,.04); color:var(--subtle); font-size:var(--text-sm); }
+
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:var(--s-2); padding:var(--s-3) var(--s-5); border-radius:999px; border:1px solid var(--border); background:var(--btn-bg); cursor:pointer; font-weight:600; text-decoration:none; }
+.btn:hover{ background:var(--btn-bg-hover); text-decoration:none; }
+.btn-primary{ background:linear-gradient(90deg, rgba(94,234,212,.22), rgba(96,165,250,.18)); border-color:rgba(94,234,212,.35); }
+
+.card{ padding:var(--s-7); border-radius:var(--r-lg); border:1px solid var(--border); background:rgba(255,255,255,.03); }
+
+.header{ position:sticky; top:0; z-index:20; backdrop-filter:blur(10px); background:rgba(11,15,25,.72); border-bottom:1px solid var(--border); }
+.header-inner{ display:flex; align-items:center; justify-content:space-between; gap:var(--s-6); padding:var(--s-5) 0; }
+.brand{ display:inline-flex; gap:var(--s-3); font-weight:800; letter-spacing:-.02em; }
+
+.nav{ display:flex; gap:var(--s-5); }
+.nav a{ color:var(--muted); font-size:var(--text-sm); text-decoration:none; }
+.nav a:hover{ color:var(--text); }
+
+.mobile-toggle{ display:none; background:transparent; border:1px solid var(--border); border-radius:999px; padding:var(--s-2) var(--s-3); }
+@media (max-width:860px){
+  .nav{display:none;}
+  .mobile-toggle{display:inline-flex;}
+  .mobile-menu{display:grid; gap:var(--s-4); padding:var(--s-6); border-top:1px solid var(--border);}
+}
+
+.footer{ padding:var(--s-10) 0; border-top:1px solid var(--border); background:rgba(0,0,0,.10); }
+'@
+
+Write-File "src/styles/global.css" @'
+@import "./tokens.css";
+@import "./components.css";
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  color:var(--text);
+  background:
+    radial-gradient(1200px 800px at 20% 10%, rgba(96,165,250,.20), transparent 60%),
+    radial-gradient(900px 700px at 80% 0%, rgba(94,234,212,.20), transparent 55%),
+    var(--bg);
+  line-height:var(--lh-normal);
+}
+
+a{ color:inherit; text-decoration:none; }
+a:hover{ text-decoration:underline; }
+
+p{ margin:0 0 var(--s-5); color:var(--muted); }
+h1,h2,h3{ margin:0 0 var(--s-4); letter-spacing:-.02em; }
+h1{ font-size:clamp(2rem,4vw,var(--text-5xl)); line-height:var(--lh-tight); }
+h2{ font-size:clamp(1.5rem,2.4vw,var(--text-3xl)); line-height:var(--lh-tight); }
+h3{ font-size:var(--text-xl); line-height:var(--lh-tight); }
+
+:focus-visible{ outline:none; box-shadow:var(--focus); border-radius:var(--r-xs); }
+
+.skip-link{ position:absolute; top:-40px; left:var(--gutter); padding:12px 16px; background:rgba(255,255,255,.12); border:1px solid var(--border); border-radius:var(--r-sm); }
+.skip-link:focus{ top:var(--gutter); }
+
+main{ padding:var(--s-10) 0; }
+section{ padding:var(--s-10) 0; }
+
+input,textarea,button{ font:inherit; color:inherit; }
+input,textarea{ width:100%; padding:var(--s-4); border-radius:var(--r-sm); border:1px solid var(--border); background:rgba(255,255,255,.04); }
+textarea{ min-height:140px; resize:vertical; }
+label{ display:block; margin-bottom:var(--s-2); color:var(--subtle); font-size:var(--text-sm); }
+.field{ margin-bottom:var(--s-5); }
+'@
+
+# --- Data ---
+Write-File "src/data/site.json" @'
+{
+  "site": {
+    "name": "Tu Marca",
+    "tagline": "Propuesta de valor clara en una frase.",
+    "url": "https://tudominio.com",
+    "language": "es",
+    "location": "España"
+  },
+  "seo": {
+    "titleTemplate": "%s | Tu Marca",
+    "defaultTitle": "Tu Marca",
+    "defaultDescription": "Web profesional para captar clientes y comunicar tu oferta con claridad.",
+    "ogImage": "/og-default.png"
+  },
+  "integrations": {
+    "ga4": { "enabled": true, "measurementId": "G-XXXXXXXXXX" },
+    "whatsapp": { "enabled": true, "phone": "+34XXXXXXXXX", "message": "Hola, quiero información." },
+    "form": { "enabled": true, "provider": "formspree", "endpoint": "https://formspree.io/f/TU_ID", "successRedirect": "/contacto?ok=1" }
+  },
+  "contact": { "email": "hola@tumarca.com", "phone": "+34XXXXXXXXX", "address": "" }
+}
+'@
+
+Write-File "src/data/navigation.json" @'
+{
+  "items": [
+    { "label": "Inicio", "href": "/" },
+    { "label": "Servicios", "href": "/servicios" },
+    { "label": "Sobre", "href": "/sobre" },
+    { "label": "Contacto", "href": "/contacto" }
+  ],
+  "cta": { "label": "Pedir presupuesto", "href": "/contacto" }
+}
+'@
+
+Write-File "src/data/pages/home.json" @'
+{
+  "seo": { "title": "Web profesional para tu negocio", "description": "Diseño, contenido y desarrollo enfocado a resultados. Sin complicarte." },
+  "sections": [
+    {
+      "type": "hero",
+      "kicker": "Web para PYMEs",
+      "headline": "Una web clara que convierte",
+      "subheadline": "Estructura, diseño y textos pensados para captar clientes. Rápida, profesional y fácil de mantener.",
+      "primaryCta": { "label": "Pedir presupuesto", "href": "/contacto" },
+      "secondaryCta": { "label": "Ver servicios", "href": "/servicios" }
+    },
+    {
+      "type": "features",
+      "title": "Qué consigues",
+      "items": [
+        { "title": "Más contactos", "text": "CTAs y estructura orientados a leads." },
+        { "title": "Carga rápida", "text": "Astro + buenas prácticas de rendimiento." },
+        { "title": "Mantenible", "text": "Contenido desacoplado en JSON." }
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "¿Empezamos?",
+      "text": "Cuéntame tu negocio y te preparo una propuesta clara con presupuesto.",
+      "cta": { "label": "Contactar", "href": "/contacto" }
+    }
+  ]
+}
+'@
+
+Write-File "src/data/pages/servicios.json" @'
+{
+  "seo": { "title": "Servicios", "description": "Servicios de diseño y desarrollo web para PYMEs." },
+  "sections": [
+    {
+      "type": "hero",
+      "kicker": "Servicios",
+      "headline": "Lo que construimos",
+      "subheadline": "Webs con estructura, textos y diseño orientados a objetivos.",
+      "primaryCta": { "label": "Pedir presupuesto", "href": "/contacto" },
+      "secondaryCta": { "label": "Volver al inicio", "href": "/" }
+    }
+  ]
+}
+'@
+
+Write-File "src/data/pages/sobre.json" @'
+{
+  "seo": { "title": "Sobre", "description": "Conoce quién está detrás y cómo trabajamos." },
+  "sections": [
+    {
+      "type": "hero",
+      "kicker": "Sobre",
+      "headline": "Trabajo simple, resultados claros",
+      "subheadline": "Claridad, velocidad y conversión. Sin tecnología innecesaria.",
+      "primaryCta": { "label": "Hablemos", "href": "/contacto" },
+      "secondaryCta": { "label": "Ver servicios", "href": "/servicios" }
+    }
+  ]
+}
+'@
+
+Write-File "src/data/pages/contacto.json" @'
+{
+  "seo": { "title": "Contacto", "description": "Cuéntanos tu caso y te respondemos con una propuesta." },
+  "sections": [
+    { "type": "contact", "title": "Contacto", "text": "Dime tu negocio, objetivo y presupuesto aproximado. Te respondemos con una propuesta clara." }
+  ]
+}
+'@
+
+# --- Layout + Components ---
+Write-File "src/layouts/BaseLayout.astro" @'
+---
+import "../styles/global.css";
+import SeoHead from "../components/SeoHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import siteData from "../data/site.json";
+const { site } = siteData;
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang={site.language ?? "es"}>
+  <head>
+    <SeoHead title={title} description={description} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido"><slot /></main>
+    <Footer />
+  </body>
+</html>
+'@
+
+Write-File "src/components/SeoHead.astro" @'
+---
+import siteData from "../data/site.json";
+const { site, seo, integrations } = siteData;
+const { title, description } = Astro.props;
+const pageTitle = title ? (seo?.titleTemplate ? seo.titleTemplate.replace("%s", title) : title) : (seo?.defaultTitle ?? site?.name);
+const pageDesc = description ?? seo?.defaultDescription ?? "";
+const ogImage = seo?.ogImage ?? "/og-default.png";
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>{pageTitle}</title>
+{pageDesc && <meta name="description" content={pageDesc} />}
+<meta property="og:title" content={pageTitle} />
+{pageDesc && <meta property="og:description" content={pageDesc} />}
+<meta property="og:type" content="website" />
+<meta property="og:image" content={ogImage} />
+<link rel="icon" href="/favicon.svg" />
+{integrations?.ga4?.enabled && integrations?.ga4?.measurementId && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${integrations.ga4.measurementId}`}></script>
+    <script is:inline>
+      {`
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '${integrations.ga4.measurementId}', { anonymize_ip: true });
+      `}
+    </script>
+  </>
+)}
+'@
+
+Write-File "src/components/Header.astro" @'
+---
+import siteData from "../data/site.json";
+import navData from "../data/navigation.json";
+const { site } = siteData;
+const { items, cta } = navData;
+---
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a class="brand" href="/"><span aria-hidden="true">◆</span><span>{site.name}</span></a>
+      <nav class="nav" aria-label="Navegación principal">
+        {items.map((it) => (<a href={it.href}>{it.label}</a>))}
+      </nav>
+      <div>
+        <a class="btn btn-primary" href={cta.href}>{cta.label}</a>
+        <button class="mobile-toggle" aria-label="Abrir menú" aria-expanded="false" data-toggle style="margin-left:12px;">Menú</button>
+      </div>
+    </div>
+    <div class="mobile-menu" hidden data-menu>
+      {items.map((it) => (<a href={it.href} style="color: var(--muted);">{it.label}</a>))}
+      <a class="btn btn-primary" href={cta.href}>{cta.label}</a>
+    </div>
+  </div>
+  <script is:inline>
+    {`
+      const btn = document.querySelector('[data-toggle]');
+      const menu = document.querySelector('[data-menu]');
+      if (btn && menu) {
+        btn.addEventListener('click', () => {
+          const open = !menu.hasAttribute('hidden');
+          if (open) { menu.setAttribute('hidden',''); btn.setAttribute('aria-expanded','false'); }
+          else { menu.removeAttribute('hidden'); btn.setAttribute('aria-expanded','true'); }
+        });
+      }
+    `}
+  </script>
+</header>
+'@
+
+Write-File "src/components/Footer.astro" @'
+---
+import siteData from "../data/site.json";
+const { site } = siteData;
+---
+<footer class="footer">
+  <div class="container">
+    <small style="color: var(--subtle);">© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</small>
+  </div>
+</footer>
+'@
+
+Write-File "src/components/SectionRenderer.astro" @'
+---
+import Hero from "./sections/Hero.astro";
+import Features from "./sections/Features.astro";
+import CTA from "./sections/CTA.astro";
+import Contact from "./sections/Contact.astro";
+
+const { sections } = Astro.props;
+const map = { hero: Hero, features: Features, cta: CTA, contact: Contact };
+---
+{Array.isArray(sections) && sections.map((s) => {
+  const Cmp = map[s.type];
+  return Cmp ? <Cmp {...s} /> : null;
+})}
+'@
+
+# --- Sections ---
+Write-File "src/components/sections/Hero.astro" @'
+---
+const { kicker, headline, subheadline, primaryCta, secondaryCta } = Astro.props;
+---
+<section>
+  <div class="container">
+    <div class="badge">{kicker ?? "Web para PYMEs"}</div>
+    <h1 style="margin-top: var(--s-5);">{headline}</h1>
+    {subheadline && <p style="max-width: 64ch; font-size: var(--text-lg);">{subheadline}</p>}
+    <div style="display:flex; gap: var(--s-4); flex-wrap: wrap; margin-top: var(--s-7);">
+      {primaryCta && <a class="btn btn-primary" href={primaryCta.href}>{primaryCta.label}</a>}
+      {secondaryCta && <a class="btn" href={secondaryCta.href}>{secondaryCta.label}</a>}
+    </div>
+  </div>
+</section>
+'@
+
+Write-File "src/components/sections/Features.astro" @'
+---
+const { title, items } = Astro.props;
+---
+<section>
+  <div class="container">
+    <h2>{title}</h2>
+    <div class="grid grid-3" style="margin-top: var(--s-7);">
+      {items?.map((it) => (
+        <div class="card">
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+'@
+
+Write-File "src/components/sections/CTA.astro" @'
+---
+const { title, text, cta } = Astro.props;
+---
+<section>
+  <div class="container">
+    <div class="card">
+      <div class="grid grid-2" style="align-items:center;">
+        <div>
+          <h2>{title}</h2>
+          {text && <p>{text}</p>}
+        </div>
+        <div style="display:flex; justify-content:flex-end;">
+          {cta && <a class="btn btn-primary" href={cta.href}>{cta.label}</a>}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+'@
+
+Write-File "src/components/sections/Contact.astro" @'
+---
+import siteData from "../../data/site.json";
+const { integrations, contact } = siteData;
+
+const { title, text } = Astro.props;
+const ok = Astro.url?.searchParams?.get("ok") === "1";
+
+const formEnabled = integrations?.form?.enabled && integrations?.form?.endpoint;
+const formAction = formEnabled ? integrations.form.endpoint : "#";
+const redirectTo = integrations?.form?.successRedirect ?? "/contacto?ok=1";
+---
+<section>
+  <div class="container">
+    <h2>{title ?? "Contacto"}</h2>
+    {text && <p style="max-width: 70ch;">{text}</p>}
+
+    {ok && (
+      <div class="card" style="margin-top: var(--s-7); border-color: rgba(52,211,153,0.35);">
+        <strong style="display:block; margin-bottom: var(--s-2);">Mensaje enviado</strong>
+        <span style="color: var(--muted);">Te responderemos lo antes posible.</span>
+      </div>
+    )}
+
+    <div class="grid grid-2" style="margin-top: var(--s-7);">
+      <div class="card">
+        <h3>Envíanos un mensaje</h3>
+        <form method="post" action={formAction}>
+          <input type="hidden" name="_next" value={redirectTo} />
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" />
+
+          <div class="field"><label for="name">Nombre</label><input id="name" name="name" required /></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required /></div>
+          <div class="field"><label for="message">Mensaje</label><textarea id="message" name="message" required></textarea></div>
+
+          <button class="btn btn-primary" type="submit">Enviar</button>
+        </form>
+
+        {!formEnabled && (
+          <p style="color: var(--subtle); font-size: var(--text-sm); margin-top: var(--s-4);">
+            * Para activar el formulario, pega tu endpoint de Formspree en <code>src/data/site.json</code>.
+          </p>
+        )}
+      </div>
+
+      <div class="card">
+        <h3>Respuesta rápida</h3>
+        <p>Si prefieres, puedes escribirnos directamente.</p>
+        {contact?.email && <a class="btn" href={`mailto:${contact.email}`} style="margin-top: var(--s-4);">Email</a>}
+      </div>
+    </div>
+  </div>
+</section>
+'@
+
+# --- Pages ---
+Write-File "src/pages/index.astro" @'
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionRenderer from "../components/SectionRenderer.astro";
+import page from "../data/pages/home.json";
+---
+<BaseLayout title={page.seo?.title} description={page.seo?.description}>
+  <SectionRenderer sections={page.sections} />
+</BaseLayout>
+'@
+
+Write-File "src/pages/servicios.astro" @'
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionRenderer from "../components/SectionRenderer.astro";
+import page from "../data/pages/servicios.json";
+---
+<BaseLayout title={page.seo?.title} description={page.seo?.description}>
+  <SectionRenderer sections={page.sections} />
+</BaseLayout>
+'@
+
+Write-File "src/pages/sobre.astro" @'
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionRenderer from "../components/SectionRenderer.astro";
+import page from "../data/pages/sobre.json";
+---
+<BaseLayout title={page.seo?.title} description={page.seo?.description}>
+  <SectionRenderer sections={page.sections} />
+</BaseLayout>
+'@
+
+Write-File "src/pages/contacto.astro" @'
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionRenderer from "../components/SectionRenderer.astro";
+import page from "../data/pages/contacto.json";
+---
+<BaseLayout title={page.seo?.title} description={page.seo?.description}>
+  <SectionRenderer sections={page.sections} />
+</BaseLayout>
+'@
+
+Write-File "README.md" @'
+# WebBuilder Astro Template (v1)
+Contenido en `src/data/*`. Componentes estables. CSS puro con tokens. Deploy rápido en Vercel.
+'@
+
+Write-Host "✅ Repair completado. Ahora ejecuta: npm install && npm run dev"

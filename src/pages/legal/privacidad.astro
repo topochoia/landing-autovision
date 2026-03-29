@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import site from "../../data/site.json";
+import legal from "../../data/legal.json";
+
+import PrivacyBase from "../../components/legal/privacy/Base.astro";
+import PrivacyNewsletter from "../../components/legal/privacy/Newsletter.astro";
+import PrivacySensitive from "../../components/legal/privacy/Sensitive.astro";
+
+const s = legal?.scenario ?? {};
+---
+
+<BaseLayout title="Política de Privacidad" description="Cómo tratamos tus datos personales y tus derechos.">
+  <main class="container prose">
+    <PrivacyBase legal={legal} site={site} />
+    {s.newsletter && <PrivacyNewsletter legal={legal} />}
+    {s.special_categories && <PrivacySensitive />}
+  </main>
+</BaseLayout>

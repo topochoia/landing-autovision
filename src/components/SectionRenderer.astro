@@ -1,0 +1,30 @@
+---
+import Hero from "./sections/Hero.astro";
+import Features from "./sections/Features.astro";
+import Services from "./sections/Services.astro";
+import Steps from "./sections/Steps.astro";
+import Testimonials from "./sections/Testimonials.astro";
+import FAQ from "./sections/FAQ.astro";
+import CTA from "./sections/CTA.astro";
+import Contact from "./sections/Contact.astro";
+import Logos from "./sections/Logos.astro";
+
+const { sections } = Astro.props;
+
+const map = {
+  hero: Hero,
+  features: Features,
+  services: Services,
+  steps: Steps,
+  testimonials: Testimonials,
+  faq: FAQ,
+  cta: CTA,
+  contact: Contact,
+  logos: Logos
+};
+---
+
+{sections?.map((s) => {
+  const Cmp = map[s.type];
+  return Cmp ? <Cmp {...s} /> : null;
+})}

@@ -1,0 +1,15 @@
+{
+  "seo": {
+    "title": "Contacto",
+    "description": "Contacta con Auria Web"
+  },
+  "sections": [
+    {
+      "type": "contact",
+      "title": "Contacto",
+      "text": "Cuéntame tu caso (objetivo, sector, ejemplos de webs que te gusten).",
+      "email": "hola@tumarca.com",
+      "phone": "+34XXXXXXXXX"
+    }
+  ]
+}

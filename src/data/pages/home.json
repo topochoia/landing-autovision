@@ -1,0 +1,66 @@
+{
+  "seo": {
+    "title": "Inicio",
+    "description": "Plantilla de web rápida para PYMEs: clara, rápida y orientada a conversión."
+  },
+  "sections": [
+    {
+      "type": "hero",
+      "kicker": "Web para PYMEs",
+      "headline": "Tu propuesta de valor, clara y directa",
+      "subheadline": "Plantilla optimizada para convertir visitas en contactos: estructura, copy base, SEO y rendimiento.",
+      "primaryCta": {
+        "label": "Pedir presupuesto",
+        "href": "/contacto"
+      },
+      "secondaryCta": {
+        "label": "Ver servicios",
+        "href": "/servicios"
+      }
+    },
+    {
+      "type": "features",
+      "title": "Qué incluye",
+      "items": [
+        {
+          "title": "Estructura sólida",
+          "text": "Secciones pensadas para explicar tu oferta y convertir."
+        },
+        {
+          "title": "SEO base",
+          "text": "Metas, sitemap y estructura lista para Search Console."
+        },
+        {
+          "title": "Rápida",
+          "text": "Astro + contenido data-driven para performance."
+        }
+      ]
+    },
+    {
+      "type": "services",
+      "title": "Servicios",
+      "items": [
+        {
+          "title": "Web corporativa",
+          "text": "Presentación clara + captación de leads."
+        },
+        {
+          "title": "Landing",
+          "text": "Página de campaña enfocada a conversión."
+        },
+        {
+          "title": "Rediseño",
+          "text": "Mejora de estructura, SEO base y rendimiento."
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "text": "Cuéntame tu negocio y te preparo una propuesta clara con alcance y costes.",
+      "cta": {
+        "label": "Contactar",
+        "href": "/contacto"
+      }
+    }
+  ]
+}

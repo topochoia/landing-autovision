@@ -1,0 +1,67 @@
+---
+import siteData from "../data/site.json";
+import navData from "../data/navigation.json";
+
+const { site, contact } = siteData;
+const { items } = navData;
+
+import legal from "../data/legal.json";
+const s = legal?.scenario ?? {};
+const showCookieSettings = !!(s.analytics || s.ads);
+
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom: var(--s-4);">
+          <span aria-hidden="true">◆</span>
+          <span>{site.name}</span>
+        </div>
+        <p class="muted" style="max-width: 46ch;">
+          {site.tagline ?? "Descripción corta de la empresa."}
+        </p>
+        <small class="subtle">{site.location ?? ""}</small>
+      </div>
+<nav class="footer-legal" aria-label="Legal">
+  <a href="/legal/privacidad">Privacidad</a>
+  <a href="/legal/cookies">Cookies</a>
+  <a href="/legal/terminos">Términos</a>
+
+  {showCookieSettings && (
+    <button type="button" class="footer-legal__btn" data-cookie-settings-trigger>
+      Configuración de cookies
+    </button>
+  )}
+</nav>
+
+
+      <div>
+        <h3 style="font-size: var(--text-lg); margin-bottom: var(--s-4);">Navegación</h3>
+        <ul class="list">
+          {items.map((it) => (
+            <li><a href={it.href}>{it.label}</a></li>
+          ))}
+          <li><a href="/legal/privacidad">Privacidad</a></li>
+          <li><a href="/legal/cookies">Cookies</a></li>
+          <li><a href="/legal/terminos">Términos</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 style="font-size: var(--text-lg); margin-bottom: var(--s-4);">Contacto</h3>
+        <ul class="list">
+          {contact?.email && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+          {contact?.phone && <li><a href={`tel:${contact.phone}`}>{contact.phone}</a></li>}
+          {contact?.address && <li>{contact.address}</li>}
+        </ul>
+      </div>
+    </div>
+
+    <hr />
+    <small class="subtle">
+      © {new Date().getFullYear()} {site.name}. Todos los derechos reservados.
+    </small>
+  </div>
+</footer>

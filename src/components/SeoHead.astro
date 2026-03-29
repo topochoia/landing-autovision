@@ -1,0 +1,29 @@
+﻿---
+import siteData from "../data/site.json";
+const { site, seo } = siteData;
+
+const { title, description } = Astro.props;
+
+const pageTitle =
+  title
+    ? (seo?.titleTemplate ? seo.titleTemplate.replace("%s", title) : title)
+    : (seo?.defaultTitle ?? site?.name ?? "Web");
+
+const pageDesc = description ?? seo?.defaultDescription ?? "";
+const ogImage = seo?.ogImage ?? "/og-default.png";
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+
+<title>{pageTitle}</title>
+{pageDesc && <meta name="description" content={pageDesc} />}
+
+<meta property="og:title" content={pageTitle} />
+{pageDesc && <meta property="og:description" content={pageDesc} />}
+<meta property="og:type" content="website" />
+<meta property="og:image" content={ogImage} />
+
+<link rel="icon" href="/favicon.svg" />
+
+

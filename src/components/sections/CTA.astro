@@ -1,0 +1,19 @@
+---
+const { title, text, cta } = Astro.props;
+---
+
+<section>
+  <div class="container">
+    <div class="card surface">
+      <div class="grid grid-2" style="align-items:center;">
+        <div>
+          <h2>{title}</h2>
+          {text && <p>{text}</p>}
+        </div>
+        <div style="display:flex; justify-content:flex-end;">
+          {cta && <a class="btn btn-primary" href={cta.href}>{cta.label}</a>}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

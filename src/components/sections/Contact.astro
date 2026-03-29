@@ -1,0 +1,96 @@
+---
+import siteData from "../../data/site.json";
+const { integrations, contact } = siteData;
+
+const { title, text } = Astro.props;
+
+const ok = Astro.url?.searchParams?.get("ok") === "1";
+
+const formEnabled = integrations?.form?.enabled && integrations?.form?.endpoint;
+const formAction = formEnabled ? integrations.form.endpoint : "#";
+const redirectTo = integrations?.form?.successRedirect ?? "/contacto?ok=1";
+---
+
+<section>
+  <div class="container">
+    <h2>{title ?? "Contacto"}</h2>
+    {text && <p style="max-width: 70ch;">{text}</p>}
+
+    {ok && (
+      <div class="card surface" style="margin-top: var(--s-7); border-color: rgba(52,211,153,0.35);">
+        <strong style="display:block; margin-bottom: var(--s-2);">Mensaje enviado</strong>
+        <span class="muted">Te responderemos lo antes posible.</span>
+      </div>
+    )}
+
+    <div class="grid grid-2" style="margin-top: var(--s-7);">
+      <div class="card">
+        <h3>Envíanos un mensaje</h3>
+
+        {!formEnabled && (
+          <p class="subtle" style="font-size: var(--text-sm); margin-top: var(--s-3);">
+            * El formulario está en modo plantilla. Para activarlo, añade el endpoint de Formspree en <code>site.json</code>.
+          </p>
+        )}
+
+        <form method="post" action={formAction} aria-label="Formulario de contacto">
+          {/* Redirección de éxito (Formspree soporta next como campo oculto) */}
+          <input type="hidden" name="_next" value={redirectTo} />
+
+          {/* Honeypot antispam */}
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" />
+
+          <div class="field">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Enviar</button>
+
+          <p class="subtle" style="margin-top: var(--s-4); font-size: var(--text-sm);">
+            {formEnabled
+              ? "Al enviar aceptas que tratemos tus datos para responderte (ver privacidad)."
+              : "Activación rápida: crea un formulario en Formspree y pega su endpoint en site.json."}
+          </p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Respuesta rápida</h3>
+        <p>Si prefieres, puedes escribirnos directamente.</p>
+
+        {contact?.email && (
+          <a class="btn" href={`mailto:${contact.email}`} style="margin-top: var(--s-4);">
+            Email
+          </a>
+        )}
+
+        {integrations?.whatsapp?.enabled && integrations?.whatsapp?.phone && (
+          <a
+            class="btn"
+            href={`https://wa.me/${integrations.whatsapp.phone.replace(/[^\d]/g, "")}?text=${encodeURIComponent(integrations.whatsapp.message ?? "Hola, quiero información.")}`}
+            target="_blank"
+            rel="noopener"
+            style="margin-top: var(--s-3);"
+          >
+            WhatsApp
+          </a>
+        )}
+
+        <p class="subtle" style="margin-top: var(--s-6); font-size: var(--text-sm);">
+          Si necesitas reservas o newsletter, se añade como integración opcional.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

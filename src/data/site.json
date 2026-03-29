@@ -1,0 +1,40 @@
+{
+  "site": {
+    "name": "Tu Marca",
+    "tagline": "Tu propuesta de valor en una frase",
+    "url": "https://tudominio.com",
+    "language": "es",
+    "location": "España"
+  },
+  "seo": {
+    "titleTemplate": "%s | Tu Marca",
+    "defaultTitle": "Tu Marca",
+    "defaultDescription": "Descripción clara: qué haces, para quién y beneficio.",
+    "ogImage": "/og-default.png"
+  },
+  "integrations": {
+    "ga4": {
+      "enabled": false,
+      "measurementId": "G-XXXXXXXXXX"
+    },
+    "meta_pixel": {
+      "enabled": false,
+      "pixelId": "000000000000000"
+    },
+    "whatsapp": {
+      "enabled": false,
+      "phone": "+34XXXXXXXXX",
+      "message": "Hola, quiero información."
+    },
+    "form": {
+      "enabled": false,
+      "provider": "formspree",
+      "endpoint": "https://formspree.io/f/TU_ID"
+    }
+  },
+  "contact": {
+    "email": "hola@tumarca.com",
+    "phone": "+34XXXXXXXXX",
+    "address": ""
+  }
+}

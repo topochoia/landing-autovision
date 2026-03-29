@@ -1,0 +1,33 @@
+{
+  "company": {
+    "legal_name": "[RAZON_SOCIAL]",
+    "trade_name": "[NOMBRE_COMERCIAL]",
+    "nif": "[CIF/NIF]",
+    "address": "[DIRECCION]",
+    "city": "[CIUDAD]",
+    "postal_code": "[CP]",
+    "province": "[PROVINCIA]",
+    "country": "España",
+    "registry": "[DATOS_REGISTRALES]"
+  },
+  "contact": {
+    "email": "hola@tumarca.com",
+    "phone": "+34XXXXXXXXX"
+  },
+  "scenario": {
+    "profile": "services",
+    "b2c": false,
+    "b2b": true,
+    "payments": false,
+    "ecommerce": false,
+    "booking": false,
+    "subscription": false,
+    "accounts": false,
+    "newsletter": false,
+    "analytics": false,
+    "ads": false,
+    "special_categories": false,
+    "minors": false
+  },
+  "last_updated": "2026-01-01"
+}

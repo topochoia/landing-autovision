@@ -1,0 +1,68 @@
+---
+const { legal, site } = Astro.props;
+
+const COMPANY = {
+trade: legal?.company?.trade_name ?? site?.site?.name ?? "[NOMBRE_COMERCIAL]",
+legalName: legal?.company?.legal_name ?? "[RAZON_SOCIAL]",
+nif: legal?.company?.nif ?? "[NIF/CIF]",
+address: legal?.company?.address ?? "[DIRECCION]",
+city: legal?.company?.city ?? "[CIUDAD]",
+postal: legal?.company?.postal_code ?? "[CP]",
+province: legal?.company?.province ?? "[PROVINCIA]",
+country: legal?.company?.country ?? "España",
+registry: legal?.company?.registry ?? "[DATOS_REGISTRALES]",
+email: legal?.contact?.email ?? site?.contact?.email ?? "[EMAIL]",
+phone: legal?.contact?.phone ?? site?.contact?.phone ?? "[TELEFONO]"
+};
+
+const UPDATED = legal?.last_updated ?? "[FECHA_ACTUALIZACION]";
+---
+
+<h1>Aviso Legal y Condiciones de Uso</h1>
+<p><strong>Última actualización:</strong> {UPDATED}</p>
+
+<h2>1. Titularidad</h2>
+<p>
+    <strong>Nombre comercial:</strong> {COMPANY.trade}<br />
+    <strong>Razón social:</strong> {COMPANY.legalName}<br />
+    <strong>NIF/CIF:</strong> {COMPANY.nif}<br />
+    <strong>Domicilio:</strong> {COMPANY.address}, {COMPANY.postal} {COMPANY.city} ({COMPANY.province}),
+    {COMPANY.country}<br />
+    <strong>Email:</strong> {COMPANY.email}<br />
+    {COMPANY.phone ? <><strong>Teléfono:</strong> {COMPANY.phone}<br /></> : null}
+    <strong>Datos registrales:</strong> {COMPANY.registry}
+</p>
+
+<h2>2. Uso del sitio</h2>
+<ul>
+    <li>Uso lícito y diligente.</li>
+    <li>No introducir malware ni realizar ataques.</li>
+    <li>No intentar acceder a zonas restringidas sin autorización.</li>
+</ul>
+
+<h2>3. Propiedad intelectual</h2>
+<p>Contenidos, diseño y código están protegidos. No se permite reproducción/redistribución sin autorización salvo casos
+    legales.</p>
+
+<h2>4. Responsabilidad</h2>
+<p>No garantizamos disponibilidad ininterrumpida. No asumimos responsabilidad por daños ajenos a control razonable o por
+    uso indebido del usuario.</p>
+
+<h2>5. Enlaces a terceros</h2>
+<p>Podemos enlazar a terceros sin controlar sus políticas. La inclusión de enlaces no implica aprobación.</p>
+
+<h2>6. Privacidad y cookies</h2>
+<p>
+    Privacidad: <a href="/legal/privacidad">Política de Privacidad</a>. Cookies: <a href="/legal/cookies">Política de
+        Cookies</a>.
+</p>
+
+<h2>7. Modificaciones</h2>
+<p>Podemos modificar estas condiciones. La fecha de actualización indica el último cambio.</p>
+
+<h2>8. Legislación y jurisdicción</h2>
+<p>Aplicará legislación española salvo norma imperativa en contrario.</p>
+
+<hr />
+<p style="font-size:0.95em;"><em>Plantilla informativa. Ajustar si existe contratación online, pagos, reservas o
+        suscripciones.</em></p>

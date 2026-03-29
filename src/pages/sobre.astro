@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionRenderer from "../components/SectionRenderer.astro";
+import page from "../data/pages/servicios.json";
+---
+
+<BaseLayout title={page.seo?.title} description={page.seo?.description}>
+  <SectionRenderer sections={page.sections} />
+</BaseLayout>

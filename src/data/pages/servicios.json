@@ -1,0 +1,35 @@
+{
+  "seo": {
+    "title": "Servicios",
+    "description": "Servicios de Auria Web"
+  },
+  "sections": [
+    {
+      "type": "services",
+      "title": "Servicios",
+      "items": [
+        {
+          "title": "Web corporativa",
+          "text": "Estructura completa para negocio local o internacional."
+        },
+        {
+          "title": "Landing de campaña",
+          "text": "Optimizada para leads, anuncios y lanzamientos."
+        },
+        {
+          "title": "Mantenimiento",
+          "text": "Actualizaciones, seguridad y pequeñas mejoras mensuales."
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Pide presupuesto",
+      "text": "Dime qué necesitas y te respondo con un plan claro.",
+      "cta": {
+        "label": "Contactar",
+        "href": "/contacto"
+      }
+    }
+  ]
+}

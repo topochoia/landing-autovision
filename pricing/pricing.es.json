@@ -1,0 +1,202 @@
+{
+    "meta": {
+        "name": "WebBuilder Pricing ES",
+        "currency": "EUR",
+        "vat_rate_default": 0.21,
+        "rounding": 2
+    },
+    "assumptions": {
+        "included_pages": 4,
+        "extra_page_fee": 80,
+        "integration_fees": {
+            "ga4": 60,
+            "whatsapp": 40,
+            "form": 90,
+            "search_console": 60,
+            "meta_pixel": 60,
+            "calendly": 70
+        }
+    },
+    "packages": [
+        {
+            "id": "basic",
+            "label": "Básico",
+            "one_off": {
+                "items": [
+                    {
+                        "label": "Brief + estructura",
+                        "amount": 180
+                    },
+                    {
+                        "label": "Implementación plantilla + responsive",
+                        "amount": 520
+                    },
+                    {
+                        "label": "SEO base (metas, sitemap, robots)",
+                        "amount": 120
+                    },
+                    {
+                        "label": "Formulario / contacto (si aplica)",
+                        "amount": 90
+                    },
+                    {
+                        "label": "Deploy inicial + verificación",
+                        "amount": 120
+                    }
+                ]
+            },
+            "maintenance_monthly": {
+                "items": [
+                    {
+                        "label": "Actualizaciones + seguridad",
+                        "amount": 35
+                    },
+                    {
+                        "label": "Soporte (email) y cambios menores",
+                        "amount": 45
+                    }
+                ]
+            }
+        },
+        {
+            "id": "standard",
+            "label": "Estándar",
+            "one_off": {
+                "items": [
+                    {
+                        "label": "Brief + estructura + copy básico",
+                        "amount": 320
+                    },
+                    {
+                        "label": "Diseño UI (componentes + coherencia)",
+                        "amount": 420
+                    },
+                    {
+                        "label": "Implementación + performance",
+                        "amount": 740
+                    },
+                    {
+                        "label": "SEO base + Search Console",
+                        "amount": 180
+                    },
+                    {
+                        "label": "Analytics/medición (GA4 si aplica)",
+                        "amount": 120
+                    },
+                    {
+                        "label": "Deploy + checklist QA",
+                        "amount": 180
+                    }
+                ]
+            },
+            "maintenance_monthly": {
+                "items": [
+                    {
+                        "label": "Actualizaciones + seguridad",
+                        "amount": 55
+                    },
+                    {
+                        "label": "Soporte + cambios (hasta 1h/mes)",
+                        "amount": 95
+                    },
+                    {
+                        "label": "Informe mensual básico (rendimiento/SEO)",
+                        "amount": 60
+                    }
+                ]
+            }
+        },
+        {
+            "id": "pro",
+            "label": "Pro",
+            "one_off": {
+                "items": [
+                    {
+                        "label": "Brief profundo + arquitectura de conversión",
+                        "amount": 520
+                    },
+                    {
+                        "label": "Copy completo orientado a conversión",
+                        "amount": 480
+                    },
+                    {
+                        "label": "Diseño UI avanzado (variantes/estados)",
+                        "amount": 560
+                    },
+                    {
+                        "label": "Implementación + optimización avanzada",
+                        "amount": 980
+                    },
+                    {
+                        "label": "SEO base + Search Console + mapa keywords",
+                        "amount": 320
+                    },
+                    {
+                        "label": "Integraciones (GA4/Pixel/Calendly/CRM básico)",
+                        "amount": 260
+                    },
+                    {
+                        "label": "Deploy + QA + handoff (guía cliente)",
+                        "amount": 260
+                    }
+                ]
+            },
+            "maintenance_monthly": {
+                "items": [
+                    {
+                        "label": "Actualizaciones + seguridad + monitorización",
+                        "amount": 90
+                    },
+                    {
+                        "label": "Soporte prioritario + cambios (hasta 3h/mes)",
+                        "amount": 220
+                    },
+                    {
+                        "label": "Informe mensual avanzado (SEO/medición)",
+                        "amount": 120
+                    }
+                ]
+            }
+        }
+    ],
+    "pass_through": {
+        "domain_yearly": [
+            {
+                "label": "Dominio .es (orientativo)",
+                "amount": 12
+            },
+            {
+                "label": "Dominio .com (orientativo)",
+                "amount": 15
+            }
+        ],
+        "hosting_monthly": [
+            {
+                "label": "Vercel (Hobby) / Static",
+                "amount": 0
+            },
+            {
+                "label": "Vercel Pro (si aplica)",
+                "amount": 20
+            },
+            {
+                "label": "Cloudflare Pages",
+                "amount": 0
+            },
+            {
+                "label": "Hosting compartido (rango)",
+                "amount": 8
+            }
+        ],
+        "email_monthly": [
+            {
+                "label": "Google Workspace (desde, por usuario)",
+                "amount": 6
+            },
+            {
+                "label": "Zoho Mail (desde, por usuario)",
+                "amount": 1
+            }
+        ]
+    }
+}

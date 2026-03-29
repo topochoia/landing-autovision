@@ -1,0 +1,21 @@
+﻿---
+const { title, items } = Astro.props;
+// items: [{ label: "Cliente", href?: "..." }]
+---
+<section>
+  <div class="container">
+    {title && <h2>{title}</h2>}
+    <div class="card" style="margin-top: var(--s-7); display:flex; flex-wrap:wrap; gap: var(--s-5);">
+      {items?.map((it) => (
+        it.href ? (
+          <a class="badge" href={it.href} target="_blank" rel="noopener">{it.label}</a>
+        ) : (
+          <span class="badge">{it.label}</span>
+        )
+      ))}
+    </div>
+    <p class="subtle" style="margin-top: var(--s-4); font-size: var(--text-sm);">
+      * En v1 mostramos etiquetas para no depender de logos reales. Se puede pasar a imágenes cuando haya assets.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import site from "../../data/site.json";
+import legal from "../../data/legal.json";
+
+import TermsBase from "../../components/legal/terms/Base.astro";
+import TermsEcommerce from "../../components/legal/terms/Ecommerce.astro";
+import TermsBooking from "../../components/legal/terms/Booking.astro";
+import TermsSubscription from "../../components/legal/terms/Subscription.astro";
+
+const s = legal?.scenario ?? {};
+---
+
+<BaseLayout
+  title="Aviso Legal y Condiciones"
+  description="Titularidad del sitio, condiciones de uso y términos aplicables."
+>
+  <main class="container prose">
+    <TermsBase legal={legal} site={site} />
+    {(s.ecommerce || s.payments) && <TermsEcommerce />}
+    {s.booking && <TermsBooking />}
+    {s.subscription && <TermsSubscription />}
+  </main>
+</BaseLayout>

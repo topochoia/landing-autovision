@@ -1,0 +1,81 @@
+---
+const integrations = Astro.props.integrations ?? {};
+const scenario = Astro.props.scenario ?? {};
+
+const ga4Id =
+  scenario?.analytics && integrations?.ga4?.enabled
+    ? (integrations?.ga4?.measurementId ?? "")
+    : "";
+
+const pixelId =
+  scenario?.ads && integrations?.meta_pixel?.enabled
+    ? (integrations?.meta_pixel?.pixelId ?? "")
+    : "";
+---
+
+<script is:inline define:vars={{ ga4Id, pixelId }}>
+(() => {
+  const GA4_ID = ga4Id;
+  const PIXEL_ID = pixelId;
+  const WB_CONSENT_KEY = "wb_cookie_consent_v1";
+
+  function readConsent() {
+    try {
+      const raw = localStorage.getItem(WB_CONSENT_KEY);
+      if (!raw) return { analytics: false, ads: false };
+      const obj = JSON.parse(raw);
+      return { analytics: !!obj.analytics, ads: !!obj.ads };
+    } catch {
+      return { analytics: false, ads: false };
+    }
+  }
+
+  function loadScriptOnce(src, id) {
+    if (document.getElementById(id)) return;
+    const s = document.createElement("script");
+    s.src = src;
+    s.async = true;
+    s.id = id;
+    document.head.appendChild(s);
+  }
+
+  function loadGA4() {
+    if (!GA4_ID || window.__wb_ga4_loaded) return;
+    window.__wb_ga4_loaded = true;
+
+    loadScriptOnce("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID), "wb-ga4");
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    window.gtag = window.gtag || gtag;
+
+    gtag("js", new Date());
+    gtag("config", GA4_ID, { anonymize_ip: true });
+  }
+
+  function loadPixel() {
+    if (!PIXEL_ID || window.__wb_pixel_loaded) return;
+    window.__wb_pixel_loaded = true;
+
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq) return;
+      n=f.fbq=function(){ n.callMethod ? n.callMethod.apply(n,arguments) : n.queue.push(arguments) };
+      if(!f._fbq) f._fbq=n;
+      n.push=n; n.loaded=!0; n.version="2.0"; n.queue=[];
+      t=b.createElement(e); t.async=!0; t.src=v; t.id="wb-pixel";
+      s=b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t,s);
+    }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+
+    window.fbq("init", PIXEL_ID);
+    window.fbq("track", "PageView");
+  }
+
+  function apply() {
+    const c = readConsent();
+    if (c.analytics) loadGA4();
+    if (c.ads) loadPixel();
+  }
+
+  apply();
+  window.addEventListener("cookie-consent:change", apply);
+})();
+</script>

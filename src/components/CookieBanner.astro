@@ -1,0 +1,164 @@
+---
+const { scenario } = Astro.props;
+const s = scenario ?? {};
+const enabled = Boolean(s.analytics || s.ads);
+---
+
+{enabled && (
+  <>
+    <div id="wb-cookie-banner" class="wb-cookie-banner" hidden>
+      <div class="wb-cookie-banner__inner" role="dialog" aria-live="polite" aria-label="Consentimiento de cookies">
+        <div class="wb-cookie-banner__text">
+          Usamos cookies técnicas necesarias y, si lo autorizas, cookies de analítica y/o marketing para medir y mejorar.
+          Puedes aceptar, rechazar o configurar tus preferencias.
+        </div>
+
+        <div class="wb-cookie-banner__actions">
+          <button type="button" class="wb-btn wb-btn--ghost" data-wb-action="reject">Rechazar</button>
+          <button type="button" class="wb-btn wb-btn--ghost" data-wb-action="settings">Configurar</button>
+          <button type="button" class="wb-btn" data-wb-action="accept">Aceptar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="wb-cookie-modal" class="wb-cookie-modal" hidden aria-hidden="true">
+      <div class="wb-cookie-modal__backdrop" data-wb-action="close"></div>
+
+      <div class="wb-cookie-modal__panel" role="dialog" aria-modal="true" aria-label="Preferencias de cookies">
+        <header class="wb-cookie-modal__header">
+          <h2>Preferencias de cookies</h2>
+          <button type="button" class="wb-btn wb-btn--ghost" data-wb-action="close" aria-label="Cerrar">✕</button>
+        </header>
+
+        <div class="wb-cookie-modal__body">
+          <div class="wb-cookie-row">
+            <div>
+              <strong>Técnicas (necesarias)</strong>
+              <div class="wb-cookie-row__help">Siempre activas para que la web funcione correctamente.</div>
+            </div>
+            <div><input type="checkbox" checked disabled /></div>
+          </div>
+
+          {s.analytics && (
+            <div class="wb-cookie-row">
+              <div>
+                <strong>Analítica</strong>
+                <div class="wb-cookie-row__help">Medición de uso y rendimiento (p. ej. GA4).</div>
+              </div>
+              <div><input id="wb-consent-analytics" type="checkbox" /></div>
+            </div>
+          )}
+
+          {s.ads && (
+            <div class="wb-cookie-row">
+              <div>
+                <strong>Marketing</strong>
+                <div class="wb-cookie-row__help">Publicidad/remarketing (p. ej. Meta Pixel).</div>
+              </div>
+              <div><input id="wb-consent-ads" type="checkbox" /></div>
+            </div>
+          )}
+        </div>
+
+        <footer class="wb-cookie-modal__footer">
+          <a href="/legal/cookies" class="wb-link">Ver política de cookies</a>
+          <div class="wb-cookie-modal__footerActions">
+            <button type="button" class="wb-btn wb-btn--ghost" data-wb-action="reject">Rechazar</button>
+            <button type="button" class="wb-btn" data-wb-action="save">Guardar</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script is:inline>
+      const KEY = "wb_cookie_consent_v1";
+
+      const banner = document.getElementById("wb-cookie-banner");
+      const modal = document.getElementById("wb-cookie-modal");
+      const chkAnalytics = document.getElementById("wb-consent-analytics");
+      const chkAds = document.getElementById("wb-consent-ads");
+
+      function readConsent() {
+        try {
+          const raw = localStorage.getItem(KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch {
+          return null;
+        }
+      }
+
+      function writeConsent(consent) {
+        const value = {
+          decided: true,
+          analytics: !!consent.analytics,
+          ads: !!consent.ads,
+          ts: new Date().toISOString(),
+        };
+        localStorage.setItem(KEY, JSON.stringify(value));
+        window.dispatchEvent(new CustomEvent("cookie-consent:change", { detail: value }));
+      }
+
+      function openSettings() {
+        const c = readConsent() || { analytics: false, ads: false };
+        if (chkAnalytics) chkAnalytics.checked = !!c.analytics;
+        if (chkAds) chkAds.checked = !!c.ads;
+        modal.hidden = false;
+        modal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeSettings() {
+        modal.hidden = true;
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      function hideBanner() {
+        if (banner) banner.hidden = true;
+      }
+
+      function showBannerIfNeeded() {
+        const c = readConsent();
+        if (!c?.decided && banner) banner.hidden = false;
+      }
+
+      window.__cookieConsent = window.__cookieConsent || {};
+      window.__cookieConsent.openSettings = openSettings;
+      window.__cookieConsent.closeSettings = closeSettings;
+      window.__cookieConsent.get = () => (readConsent() || { decided: false, analytics: false, ads: false });
+
+      function acceptAll() {
+        writeConsent({ analytics: true, ads: true });
+        hideBanner();
+        closeSettings();
+      }
+
+      function rejectAll() {
+        writeConsent({ analytics: false, ads: false });
+        hideBanner();
+        closeSettings();
+      }
+
+      function save() {
+        writeConsent({
+          analytics: chkAnalytics ? !!chkAnalytics.checked : false,
+          ads: chkAds ? !!chkAds.checked : false,
+        });
+        hideBanner();
+        closeSettings();
+      }
+
+      document.addEventListener("click", (e) => {
+        const el = e.target instanceof Element ? e.target.closest("[data-wb-action]") : null;
+        if (!el) return;
+        const act = el.getAttribute("data-wb-action");
+        if (act === "settings") openSettings();
+        if (act === "close") closeSettings();
+        if (act === "accept") acceptAll();
+        if (act === "reject") rejectAll();
+        if (act === "save") save();
+      });
+
+      showBannerIfNeeded();
+    </script>
+  </>
+)}

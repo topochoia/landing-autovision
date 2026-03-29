@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import legal from "../../data/legal.json";
+
+import CookiesBase from "../../components/legal/cookies/Base.astro";
+import CookiesAnalytics from "../../components/legal/cookies/Analytics.astro";
+import CookiesAds from "../../components/legal/cookies/Ads.astro";
+
+const s = legal?.scenario ?? {};
+---
+
+<BaseLayout title="Política de Cookies" description="Qué cookies usamos y cómo gestionar tu consentimiento.">
+  <main class="container prose">
+    <CookiesBase legal={legal} />
+    {s.analytics && <CookiesAnalytics />}
+    {s.ads && <CookiesAds />}
+  </main>
+</BaseLayout>

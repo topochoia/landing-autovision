@@ -1,0 +1,62 @@
+---
+const { legal } = Astro.props;
+const UPDATED = legal?.last_updated ?? "[FECHA_ACTUALIZACION]";
+---
+
+<h1>Política de Cookies</h1>
+<p><strong>Última actualización:</strong> {UPDATED}</p>
+
+<h2>1. Qué son las cookies</h2>
+<p>Son pequeños archivos que se almacenan en tu dispositivo y permiten funciones técnicas, preferencias y, si se
+    habilita, medición/marketing.</p>
+
+<h2>2. Tipos de cookies</h2>
+<ul>
+    <li><strong>Técnicas</strong> (necesarias): funcionamiento y seguridad.</li>
+    <li><strong>Preferencias</strong>: idioma u opciones.</li>
+    <li><strong>Analítica</strong>: medición (requiere consentimiento si no es exenta).</li>
+    <li><strong>Marketing</strong>: publicidad/remarketing (requiere consentimiento).</li>
+</ul>
+
+<h2>3. Gestión del consentimiento</h2>
+<p>
+    Las cookies técnicas pueden instalarse por necesidad. Para el resto, se solicitará consentimiento mediante el
+    panel/banner de cookies si están activadas.
+</p>
+
+<h2>4. Cookies usadas en este sitio</h2>
+<p>
+    Esta tabla debe reflejar las cookies reales según integraciones activas (analítica/ads/embeds). Recomendación:
+    revisarla antes de publicar.
+</p>
+
+<h3>4.1 Técnicas (exentas)</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Cookie</th>
+            <th>Finalidad</th>
+            <th>Duración</th>
+            <th>Proveedor</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>[COOKIE_TECNICA]</td>
+            <td>Funcionamiento y seguridad</td>
+            <td>[SESION/DIAS]</td>
+            <td>[TITULAR]</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>5. Cómo desactivar cookies</h2>
+<p>Puedes gestionar cookies desde tu navegador. Si bloqueas cookies necesarias, el sitio podría no funcionar
+    correctamente.</p>
+
+<h2>6. Cambios</h2>
+<p>Podemos actualizar esta política. La fecha de “Última actualización” indicará el último cambio.</p>
+
+<hr />
+<p style="font-size:0.95em;"><em>Plantilla informativa. Ajustar a cookies reales del sitio y a las integraciones
+        activadas.</em></p>

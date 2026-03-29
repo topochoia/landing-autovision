@@ -1,0 +1,58 @@
+---
+import siteData from "../data/site.json";
+import navData from "../data/navigation.json";
+
+const { site } = siteData;
+const { items, cta } = navData;
+---
+
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span aria-hidden="true">◆</span>
+        <span>{site.name}</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        {items.map((it) => (
+          <a href={it.href}>{it.label}</a>
+        ))}
+      </nav>
+
+      <div class="nav-cta">
+        <a class="btn btn-primary" href={cta.href}>{cta.label}</a>
+
+        <button class="mobile-toggle" aria-label="Abrir menú" aria-expanded="false" data-toggle>
+          Menú
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" hidden data-menu>
+      {items.map((it) => (
+        <a href={it.href}>{it.label}</a>
+      ))}
+      <a class="btn btn-primary" href={cta.href}>{cta.label}</a>
+    </div>
+  </div>
+
+  <script is:inline>
+    {`
+      const btn = document.querySelector('[data-toggle]');
+      const menu = document.querySelector('[data-menu]');
+      if (btn && menu) {
+        btn.addEventListener('click', () => {
+          const isOpen = menu.hasAttribute('hidden') === false;
+          if (isOpen) {
+            menu.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          } else {
+            menu.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      }
+    `}
+  </script>
+</header>

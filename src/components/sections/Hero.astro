@@ -1,0 +1,16 @@
+---
+const { kicker, headline, subheadline, primaryCta, secondaryCta } = Astro.props;
+---
+
+<section>
+  <div class="container">
+    <div class="badge">{kicker ?? "Web para PYMEs"}</div>
+    <h1 style="margin-top: var(--s-5);">{headline}</h1>
+    {subheadline && <p style="max-width: 64ch; font-size: var(--text-lg);">{subheadline}</p>}
+
+    <div style="display:flex; gap: var(--s-4); flex-wrap: wrap; margin-top: var(--s-7);">
+      {primaryCta && <a class="btn btn-primary" href={primaryCta.href}>{primaryCta.label}</a>}
+      {secondaryCta && <a class="btn" href={secondaryCta.href}>{secondaryCta.label}</a>}
+    </div>
+  </div>
+</section>

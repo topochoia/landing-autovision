@@ -1,0 +1,108 @@
+---
+const { legal, site } = Astro.props;
+
+const COMPANY = {
+trade: legal?.company?.trade_name ?? site?.site?.name ?? "[NOMBRE_COMERCIAL]",
+legalName: legal?.company?.legal_name ?? "[RAZON_SOCIAL]",
+nif: legal?.company?.nif ?? "[NIF/CIF]",
+address: legal?.company?.address ?? "[DIRECCION]",
+city: legal?.company?.city ?? "[CIUDAD]",
+postal: legal?.company?.postal_code ?? "[CP]",
+province: legal?.company?.province ?? "[PROVINCIA]",
+country: legal?.company?.country ?? "España",
+registry: legal?.company?.registry ?? "[DATOS_REGISTRALES]",
+email: legal?.contact?.email ?? site?.contact?.email ?? "[EMAIL]",
+phone: legal?.contact?.phone ?? site?.contact?.phone ?? "[TELEFONO]",
+dpo: legal?.data_protection?.dpo_email ?? "",
+privacyEmail: legal?.data_protection?.privacy_email ?? ""
+};
+
+const UPDATED = legal?.last_updated ?? "[FECHA_ACTUALIZACION]";
+---
+
+<h1>Política de Privacidad</h1>
+<p><strong>Última actualización:</strong> {UPDATED}</p>
+
+<h2>1. Responsable del tratamiento</h2>
+<p>
+    <strong>Nombre comercial:</strong> {COMPANY.trade}<br />
+    <strong>Razón social:</strong> {COMPANY.legalName}<br />
+    <strong>NIF/CIF:</strong> {COMPANY.nif}<br />
+    <strong>Domicilio:</strong> {COMPANY.address}, {COMPANY.postal} {COMPANY.city} ({COMPANY.province}),
+    {COMPANY.country}<br />
+    <strong>Email:</strong> {COMPANY.email}<br />
+    {COMPANY.phone ? <><strong>Teléfono:</strong> {COMPANY.phone}<br /></> : null}
+    <strong>Datos registrales:</strong> {COMPANY.registry}
+</p>
+
+<h2>2. Delegado de Protección de Datos (si aplica)</h2>
+<p>
+    {COMPANY.dpo
+    ? <>Contacto DPD/DPO: <strong>{COMPANY.dpo}</strong>.</>
+    : <>Si corresponde designación de DPD por normativa o por el tipo de tratamiento, se informará en este apartado.</>}
+</p>
+
+<h2>3. Datos que tratamos</h2>
+<ul>
+    <li><strong>Contacto</strong>: nombre, email, teléfono y datos facilitados en formularios o comunicaciones.</li>
+    <li><strong>Navegación</strong>: IP, dispositivo, navegador y eventos técnicos necesarios para la prestación y
+        seguridad.</li>
+    <li><strong>Contenido</strong>: información incluida en el mensaje o solicitud.</li>
+</ul>
+
+<h2>4. Finalidades</h2>
+<ul>
+    <li>Atender solicitudes (información, presupuesto, contacto).</li>
+    <li>Gestionar la relación comercial y comunicaciones vinculadas al servicio.</li>
+    <li>Cumplimiento de obligaciones legales (si aplica).</li>
+    <li>Seguridad, prevención de abuso y mejora técnica del sitio.</li>
+</ul>
+
+<h2>5. Base jurídica</h2>
+<ul>
+    <li><strong>Consentimiento</strong> (formularios, comunicaciones voluntarias, cookies no exentas si se activan).
+    </li>
+    <li><strong>Medidas precontractuales/contrato</strong> (presupuestos/servicios solicitados).</li>
+    <li><strong>Obligación legal</strong> (si aplica).</li>
+    <li><strong>Interés legítimo</strong> (seguridad, prevención de fraude, estabilidad del servicio).</li>
+</ul>
+
+<h2>6. Destinatarios y encargados</h2>
+<p>No vendemos tus datos. Podemos compartirlos con proveedores imprescindibles (hosting, email, herramientas operativas)
+    bajo las garantías correspondientes.</p>
+<p><strong>Hosting/infraestructura (orientativo):</strong> {legal?.hosting?.provider ?? "[PROVEEDOR]"}
+    ({legal?.hosting?.location ?? "[UBICACION]"}).</p>
+
+<h2>7. Transferencias internacionales</h2>
+<p>
+    Si activas servicios de terceros fuera del EEE, se aplicarán garantías adecuadas (p. ej., cláusulas contractuales
+    tipo o mecanismos equivalentes).
+</p>
+
+<h2>8. Conservación</h2>
+<ul>
+    <li>Consultas: el tiempo necesario para atenderlas y un periodo adicional razonable.</li>
+    <li>Relación contractual: mientras dure y, después, los plazos legales aplicables si procede.</li>
+</ul>
+
+<h2>9. Derechos</h2>
+<p>
+    Puedes ejercer acceso, rectificación, supresión, oposición, limitación y portabilidad cuando proceda, así como
+    retirar tu consentimiento.
+</p>
+<p>
+    Solicitudes: <strong>{COMPANY.privacyEmail || COMPANY.email}</strong> (asunto “Protección de datos”).
+</p>
+
+<h2>10. Reclamaciones</h2>
+<p>
+    Si consideras que el tratamiento no se ajusta a la normativa, puedes reclamar ante la autoridad de control
+    competente.
+</p>
+
+<h2>11. Cambios</h2>
+<p>Podemos actualizar esta política. La fecha de “Última actualización” indicará el último cambio.</p>
+
+<hr />
+<p style="font-size:0.95em;"><em>Plantilla informativa. Debe ajustarse al caso concreto del negocio y sus
+        tratamientos.</em></p>

@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WebBuilder Brief",
+  "type": "object",
+  "required": [
+    "brand",
+    "business",
+    "goals",
+    "pages",
+    "style",
+    "contact",
+    "integrations"
+  ],
+  "properties": {
+    "brand": {
+      "type": "object",
+      "required": [
+        "name",
+        "tagline"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 2
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "formal",
+            "cercano",
+            "premium",
+            "tecnico"
+          ],
+          "default": "formal"
+        }
+      }
+    },
+    "business": {
+      "type": "object",
+      "required": [
+        "sector",
+        "location",
+        "offer"
+      ],
+      "properties": {
+        "sector": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string",
+          "default": "España"
+        },
+        "offer": {
+          "type": "string",
+          "description": "Qué vendes / qué servicio das"
+        },
+        "target": {
+          "type": "string",
+          "description": "Cliente ideal"
+        }
+      }
+    },
+    "goals": {
+      "type": "object",
+      "required": [
+        "primary"
+      ],
+      "properties": {
+        "primary": {
+          "type": "string",
+          "enum": [
+            "leads",
+            "reservas",
+            "ventas",
+            "catalogo",
+            "marca"
+          ]
+        },
+        "secondary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "inicio",
+          "servicios",
+          "sobre",
+          "contacto",
+          "legal_privacidad",
+          "legal_cookies",
+          "legal_terminos"
+        ]
+      },
+      "minItems": 4,
+      "uniqueItems": true
+    },
+    "style": {
+      "type": "object",
+      "required": [
+        "theme"
+      ],
+      "properties": {
+        "theme": {
+          "type": "string",
+          "enum": [
+            "minimal_pro",
+            "corporativo",
+            "creativo",
+            "oscuro"
+          ],
+          "default": "minimal_pro"
+        },
+        "primaryColor": {
+          "type": "string",
+          "default": "#5eead4"
+        },
+        "secondaryColor": {
+          "type": "string",
+          "default": "#60a5fa"
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "required": [
+        "email"
+      ],
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3
+        },
+        "phone": {
+          "type": "string",
+          "default": ""
+        },
+        "address": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "integrations": {
+      "type": "object",
+      "properties": {
+        "ga4": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "measurementId": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          "additionalProperties": true
+        },
+        "whatsapp": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "phone": {
+              "type": "string",
+              "default": ""
+            },
+            "message": {
+              "type": "string",
+              "default": "Hola, quiero información."
+            }
+          },
+          "additionalProperties": true
+        },
+        "form": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "provider": {
+              "type": "string",
+              "default": "formspree"
+            },
+            "endpoint": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "default": {}
+    }
+  },
+  "additionalProperties": true
+}

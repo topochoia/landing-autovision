@@ -1,0 +1,18 @@
+﻿---
+const { title, items } = Astro.props;
+---
+<section>
+  <div class="container">
+    <h2>{title}</h2>
+    <div class="grid" style="margin-top: var(--s-7);">
+      {items?.map((it) => (
+        <details class="card" style="padding: var(--s-6);">
+          <summary style="cursor:pointer; font-weight:700;">
+            {it.q}
+          </summary>
+          <p style="margin-top: var(--s-4);">{it.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

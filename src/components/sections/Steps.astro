@@ -1,0 +1,20 @@
+---
+const { title, items } = Astro.props;
+---
+
+<section>
+  <div class="container">
+    <h2>{title}</h2>
+    <div class="grid grid-3" style="margin-top: var(--s-7);">
+      {items?.map((it, idx) => (
+        <div class="card">
+          <div class="badge" style="margin-bottom: var(--s-4);">
+            Paso {String(idx + 1).padStart(2, "0")}
+          </div>
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

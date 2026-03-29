@@ -1,0 +1,62 @@
+---
+import "../styles/global.css";
+
+import SeoHead from "../components/SeoHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CookieBanner from "../components/CookieBanner.astro";
+import ConsentScripts from "../components/ConsentScripts.astro";
+
+import siteData from "../data/site.json";
+import legalData from "../data/legal.json";
+
+const { site, integrations } = siteData;
+const { scenario } = legalData;
+
+const { title, description, canonical, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site?.language ?? "es"}>
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      canonical={canonical}
+      noindex={noindex}
+    />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <Header />
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <CookieBanner scenario={scenario} />
+    <ConsentScripts integrations={integrations} scenario={scenario} />
+
+    <!-- Un SOLO listener para el botón "Configuración de cookies" -->
+    <script is:inline>
+      document.addEventListener("click", (e) => {
+        const t = e.target;
+        if (!(t instanceof Element)) return;
+
+        const btn = t.closest("[data-cookie-settings-trigger]");
+        if (!btn) return;
+
+        if (window.__cookieConsent?.openSettings) {
+          window.__cookieConsent.openSettings();
+          return;
+        }
+
+        window.location.href = "/legal/cookies";
+      });
+    </script>
+  </body>
+</html>

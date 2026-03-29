@@ -1,0 +1,75 @@
+{
+    "brand": {
+        "name": "Auria Web",
+        "tagline": "Webs claras para negocios reales",
+        "tone": "formal"
+    },
+    "business": {
+        "sector": "Servicios / ConsultorÃ­a",
+        "location": "EspaÃ±a",
+        "offer": "DiseÃ±o y desarrollo web para pymes",
+        "target": "PYMEs espaÃ±olas que quieren captar clientes"
+    },
+    "goals": {
+        "primary": "leads",
+        "secondary": [
+            "marca",
+            "seo"
+        ]
+    },
+    "pages": [
+        "inicio",
+        "servicios",
+        "sobre",
+        "contacto",
+        "legal_privacidad",
+        "legal_cookies",
+        "legal_terminos"
+    ],
+    "style": {
+        "theme": "minimal_pro",
+        "primaryColor": "#5eead4",
+        "secondaryColor": "#60a5fa"
+    },
+    "contact": {
+        "email": "hola@tumarca.com",
+        "phone": "+34XXXXXXXXX",
+        "address": ""
+    },
+    "integrations": {
+        "ga4": {
+            "enabled": true,
+            "measurementId": "G-XXXXXXXXXX"
+        },
+        "meta_pixel": {
+            "enabled": false,
+            "pixelId": "000000000000000"
+        },
+        "whatsapp": {
+            "enabled": false,
+            "phone": "+34XXXXXXXXX",
+            "message": "Hola, quiero informaciÃ³n."
+        },
+        "form": {
+            "enabled": false,
+            "provider": "formspree",
+            "endpoint": "https://formspree.io/f/TU_ID"
+        }
+    },
+    "legal": {
+        "profile": "services",
+        "sales_model": "b2b",
+        "company": {
+            "legal_name": "AURIA SL",
+            "trade_name": "AURIA",
+            "nif": "[CIF]",
+            "address": "[DIRECCION]"
+        },
+        "features": {
+            "analytics": true,
+            "ads": false,
+            "newsletter": false,
+            "special_categories": false
+        }
+    }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Reemplaza https://tudominio.com por el dominio final -->
+  <url><loc>https://tudominio.com/</loc></url>
+  <url><loc>https://tudominio.com/servicios</loc></url>
+  <url><loc>https://tudominio.com/sobre</loc></url>
+  <url><loc>https://tudominio.com/contacto</loc></url>
+  <url><loc>https://tudominio.com/legal/privacidad</loc></url>
+  <url><loc>https://tudominio.com/legal/cookies</loc></url>
+  <url><loc>https://tudominio.com/legal/terminos</loc></url>
+</urlset>

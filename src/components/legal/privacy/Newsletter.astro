@@ -1,0 +1,12 @@
+---
+const { legal } = Astro.props;
+const email = legal?.data_protection?.privacy_email || legal?.contact?.email || "[EMAIL_CONTACTO]";
+---
+
+<h2>Newsletter y comunicaciones comerciales (si aplica)</h2>
+<ul>
+  <li>Finalidad: envío de novedades, contenidos y comunicaciones comerciales.</li>
+  <li>Base jurídica: consentimiento (salvo excepciones legales aplicables).</li>
+  <li>Baja: podrás darte de baja desde el propio email o solicitándolo a <strong>{email}</strong>.</li>
+  <li>Conservación: mientras mantengas el consentimiento o hasta que solicites la baja.</li>
+</ul>

@@ -1,0 +1,21 @@
+---
+const { title, items } = Astro.props;
+---
+
+<section>
+  <div class="container">
+    <h2>{title}</h2>
+    <div class="grid grid-2" style="margin-top: var(--s-7);">
+      {items?.map((it) => (
+        <div class="card">
+          <p style="font-size: var(--text-lg); color: var(--text); margin-bottom: var(--s-5);">
+            “{it.quote}”
+          </p>
+          <div class="subtle" style="font-size: var(--text-sm);">
+            <strong style="color: var(--text);">{it.name}</strong>{it.role ? ` · ${it.role}` : ""}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

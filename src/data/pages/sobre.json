@@ -1,0 +1,40 @@
+{
+  "seo": {
+    "title": "Sobre",
+    "description": "Sobre Auria Web"
+  },
+  "sections": [
+    {
+      "type": "hero",
+      "kicker": "Sobre",
+      "headline": "Sobre Auria Web",
+      "subheadline": "Diseño y desarrollo web para pymes",
+      "primaryCta": {
+        "label": "Contactar",
+        "href": "/contacto"
+      },
+      "secondaryCta": {
+        "label": "Servicios",
+        "href": "/servicios"
+      }
+    },
+    {
+      "type": "features",
+      "title": "Enfoque",
+      "items": [
+        {
+          "title": "Práctico",
+          "text": "Solo lo que aporta valor."
+        },
+        {
+          "title": "Claro",
+          "text": "Sin tecnicismos innecesarios."
+        },
+        {
+          "title": "Orientado a negocio",
+          "text": "Objetivo y conversión primero."
+        }
+      ]
+    }
+  ]
+}
